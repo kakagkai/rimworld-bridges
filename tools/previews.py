@@ -100,9 +100,9 @@ home = (3, 3)
 draw('EmpireTaop/About/Preview.png', 5, lambda x, y: .35 - max(0, 260 - x) / 170,
      route([(14, 2), (13, 2), (12, 3), (11, 3), (10, 3), (9, 2), (8, 2), (7, 3), (6, 3), (5, 3)])
      + ring(home) + base(home, OURS, 1.12) + camp((5, 3)) + column((9, 2), 1.15) + base((14, 2), ENEMY, 1.12),
-     [('EMPIRE +', 104, OURS), ('THESE ARE OUR PEOPLE', 128, PAPER)], 'ENEMIES MARCH ON YOUR SETTLEMENTS')
+     [('EMPIRE REFACTORED +', 104, OURS), ('THESE ARE OUR PEOPLE', 128, PAPER)], 'ENEMIES MARCH ON YOUR SETTLEMENTS')
 draw('EmpireRimWar/About/Preview.png', 11, lambda x, y: .3 - max(0, x - 1050) / 160,
      route([(1, 1), (2, 1), (3, 2), (4, 2), (5, 2), (6, 3), (7, 3)]) + route([(14, 1), (13, 1), (12, 1), (11, 1), (10, 2), (9, 2), (8, 3)])
      + route([(14, 4), (13, 4), (12, 4)]) + ring((8, 3)) + base((8, 3), OURS, 1.12) + outpost((11, 4))
      + column((4, 2)) + column((11, 1)) + base((1, 1), ENEMY) + base((14, 1), ENEMY) + base((14, 4), ENEMY, .9),
-     [('EMPIRE +', 104, OURS), ('RIM WAR', 170, PAPER)], 'WARBANDS MARCH ON YOUR SETTLEMENTS')
+     [('EMPIRE REFACTORED +', 104, OURS), ('RIM WAR', 170, PAPER)], 'WARBANDS MARCH ON YOUR SETTLEMENTS')

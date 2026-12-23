@@ -4,8 +4,8 @@ Compatibility mods for RimWorld 1.7.
 
 | Mod | Folder | Status |
 |---|---|---|
-| Empire Refactored + Rim War (Continued) | `EmpireRimWar` | 2.0, being tested |
-| Empire Refactored + These Are Our People | `EmpireTaop` | 0.2, being tested |
+| Empire Refactored + Rim War (Continued) | `EmpireRimWar` | Being tested |
+| Empire Refactored + These Are Our People | `EmpireTaop` | Being tested |
 
 ## Empire Refactored + Rim War (Continued)
 
