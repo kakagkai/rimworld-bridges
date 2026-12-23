@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ETP_DisableScripted>Вимкнути заскриптовані рейди Empire</ETP_DisableScripted>
+  <ETP_DisableScriptedTip>Вимикає рейди Empire за таймером і напади з подій More Events. Поки що краще не вмикати: колони з These Are Our People ще не можуть починати бої Empire, тож на ваші поселення могли б узагалі не нападати.</ETP_DisableScriptedTip>
+</LanguageData>

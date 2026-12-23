@@ -5,7 +5,7 @@ Compatibility mods for RimWorld 1.7.
 | Mod | Folder | Status |
 |---|---|---|
 | Empire Refactored + Rim War (Continued) | `EmpireRimWar` | 2.0, being tested |
-| Empire Refactored + These Are Our People | | planned |
+| Empire Refactored + These Are Our People | `EmpireTaop` | 0.1, early version |
 
 ## Empire Refactored + Rim War (Continued)
 
@@ -14,13 +14,22 @@ Compatibility mods for RimWorld 1.7.
 - Empire's raid timer and the attacks launched by More Events are off by default.
 - Warbands can attack Vanilla Outposts Expanded outposts. This needs Empire Refactored: Outposts & Settlements.
 
-The newest archive is on the [`build`](../../tree/build) branch. Unpack it into `RimWorld/Mods` and load it after Empire Refactored and Rim War (Continued).
+The newest archives are on the [`build`](../../tree/build) branch. Unpack one into `RimWorld/Mods` and load it after the mods it connects.
+
+## Empire Refactored + These Are Our People
+
+Requires [These Are Our People](https://steamcommunity.com/sharedfiles/filedetails/?id=3840043127) by Asunib and Empire Refactored: Outposts & Settlements.
+
+- The Empire window and the settlement menus list only your outposts, not those of other factions.
+- Empire raids no longer pick outposts of other factions.
+- Empire's scripted raids can be turned off in the mod settings. This is off for now, because columns cannot start Empire battles yet.
 
 ## Building
 
 ```
 tools/fetch_deps.sh
 dotnet build EmpireRimWar/Source/Outposts/EmpireRimWarBridge.Outposts.csproj -c Release
+dotnet build EmpireTaop/Source/EmpireTaopBridge.csproj -c Release
 ```
 
 `fetch_deps.sh` downloads the DLLs of the other mods from their own repositories. They are not stored or packaged here.

@@ -14,3 +14,4 @@ fetch() { # repo, commit, path in repo
 fetch matathias/Empire-1_6-Continued b4eba925a2b7bc7cce9a7a2341d920743926d522 1.7/Assemblies/Empire.dll
 fetch myszsoda/RimWar---Threaded 0df32f8b881876597414690a6381955eb4165df3 v1.7/Assemblies/RimWar.dll
 fetch matathias/Empire-Outposts_and_Settlements 405eb3b44d596d91080f5f509540300548085521 References/Outposts.dll
+fetch matathias/Empire-Outposts_and_Settlements 405eb3b44d596d91080f5f509540300548085521 1.7/Assemblies/EmpireVOE.dll

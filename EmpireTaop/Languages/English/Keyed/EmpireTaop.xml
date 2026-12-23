@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ETP_DisableScripted>Turn off Empire's scripted raids</ETP_DisableScripted>
+  <ETP_DisableScriptedTip>Turns off Empire's raid timer and the attacks launched by More Events. Leave this off for now: columns from These Are Our People cannot start Empire battles yet, so your settlements might never be attacked.</ETP_DisableScriptedTip>
+</LanguageData>

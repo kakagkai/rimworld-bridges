@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Empire Refactored + These Are Our People</name>
+  <author>kakagkai</author>
+  <packageId>kakagkai.empire.taop</packageId>
+  <modVersion>0.1.0</modVersion>
+  <url>https://github.com/kakagkai/rimworld-bridges</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Поєднує Empire Refactored і These Are Our People. Рання версія.
+
+• У вікні Empire і в меню поселень видно лише ваші форпости, без форпостів інших фракцій.
+• Рейди Empire більше не вибирають чужі форпости.
+• У налаштуваннях можна вимкнути заскриптовані рейди Empire.
+
+---
+
+Connects Empire Refactored with These Are Our People. Early version.
+
+• The Empire window and the settlement menus list only your outposts, not those of other factions.
+• Empire raids no longer pick outposts of other factions.
+• Empire's scripted raids can be turned off in the mod settings.
+
+These Are Our People is by Asunib and is required: https://steamcommunity.com/sharedfiles/filedetails/?id=3840043127
+Empire Refactored is by Matathias: https://github.com/matathias/Empire-1_6-Continued
+Source code, GPL-3.0: https://github.com/kakagkai/rimworld-bridges</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Matathias.Empire</packageId>
+      <displayName>Empire Refactored</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3701480464</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Matathias.EmpireRefVOE</packageId>
+      <displayName>Empire Refactored: Outposts &amp; Settlements</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3751199517</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>asunib.TheseAreOurPeople</packageId>
+      <displayName>These Are Our People</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3840043127</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Matathias.Empire</li>
+    <li>Matathias.Empire.Events</li>
+    <li>Matathias.EmpireRefVOE</li>
+    <li>vanillaexpanded.outposts</li>
+    <li>asunib.TheseAreOurLands</li>
+    <li>asunib.TheseAreOurPeople</li>
+  </loadAfter>
+</ModMetaData>
