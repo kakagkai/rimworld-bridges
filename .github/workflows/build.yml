@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+    branches-ignore: [build]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  empire-rimwar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            echo "commit $GITHUB_SHA on $GITHUB_REF_NAME"
+            tools/fetch_deps.sh &&
+            dotnet build EmpireRimWar/Source/Outposts/EmpireRimWarBridge.Outposts.csproj -c Release --nologo &&
+            python3 tools/relax_refs.py EmpireRimWar/1.7/Assemblies/EmpireRimWarBridge.dll RimWar &&
+            python3 tools/relax_refs.py EmpireRimWar/Outposts/Assemblies/EmpireRimWarBridge.Outposts.dll RimWar Outposts &&
+            python3 tools/package.py EmpireRimWar Empire_RimWar_Bridge
+          } 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Empire_RimWar_Bridge
+          path: dist/*.zip
+      # The "build" branch always holds the newest log and, when the build passed, the archive.
+      - name: Publish to the build branch
+        if: always()
+        run: |
+          mkdir out && cp build.log out/ && { cp dist/*.zip out/ 2>/dev/null || true; }
+          cd out && git init -q -b build && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build

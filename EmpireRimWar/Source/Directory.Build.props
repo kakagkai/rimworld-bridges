@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <!-- Filled by tools/fetch_deps.sh. The DLLs of the other mods are never committed here. -->
+    <DepsDir>$(MSBuildThisFileDirectory)../../deps/</DepsDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" />
+    <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.3" />
+    <Reference Include="Empire"><HintPath>$(DepsDir)Empire.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="RimWar"><HintPath>$(DepsDir)RimWar.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Linq" />
+    <Using Include="Verse" />
+    <Using Include="RimWorld" />
+    <Using Include="RimWorld.Planet" />
+    <Using Include="FactionColonies" />
+    <Using Include="FactionColonies.util" />
+  </ItemGroup>
+</Project>

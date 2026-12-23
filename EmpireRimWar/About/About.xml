@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Empire Refactored + Rim War (Continued)</name>
+  <author>kakagkai, Matathias</author>
+  <packageId>kakagkai.empire.rimwar</packageId>
+  <modVersion>2.0.0</modVersion>
+  <url>https://github.com/kakagkai/rimworld-bridges</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Поєднує Empire Refactored і Rim War (Continued).
+
+• Rim War бачить поселення Empire, і ворожі загони можуть на них іти.
+• Коли загін доходить до поселення чи форпосту, починається бій за правилами Empire.
+• Рейди Empire за таймером і напади з подій More Events вимкнено. Це можна змінити в налаштуваннях.
+• Загони можуть нападати на форпости Vanilla Outposts Expanded. Для цього потрібен Empire Refactored: Outposts &amp; Settlements.
+
+---
+
+Connects Empire Refactored with Rim War (Continued).
+
+• Rim War sees Empire settlements, and hostile units can march on them.
+• A unit that reaches a settlement or an outpost starts a battle under Empire's rules.
+• Empire's raid timer and the attacks from More Events are off by default (mod settings).
+• Warbands can attack Vanilla Outposts Expanded outposts. Needs Empire Refactored: Outposts &amp; Settlements.
+
+Not compatible with These Are Our People: its author marks Rim War as incompatible.
+
+Settlement patches by Matathias (Empire Refactored), GPL-3.0: https://github.com/matathias/Empire-1_6-Continued
+Source code, GPL-3.0: https://github.com/kakagkai/rimworld-bridges</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Matathias.Empire</packageId>
+      <displayName>Empire Refactored</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3701480464</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>MyszSoda.RimWar</packageId>
+      <displayName>Rim War (Continued)</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3652981330</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Matathias.Empire</li>
+    <li>Matathias.Empire.Events</li>
+    <li>Matathias.EmpireRefVOE</li>
+    <li>MyszSoda.RimWar</li>
+    <li>vanillaexpanded.outposts</li>
+  </loadAfter>
+</ModMetaData>

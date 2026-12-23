@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Based on Empire Refactored's Compat/1.7/RimWar patch (Matathias, GPL-3.0). Rim War tracks a settlement only through this comp.
+     Changed: does nothing when Empire already added it, and reuses an existing <comps> node (Outposts & Settlements may add one first). -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionColonies.WorldSettlementDef[@Name="WorldSettlementDefBase"]/comps</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionColonies.WorldSettlementDef[@Name="WorldSettlementDefBase"]</xpath>
+      <value>
+        <comps />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/FactionColonies.WorldSettlementDef[@Name="WorldSettlementDefBase"]/comps/li[@Class="RimWar.Planet.WorldObjectCompProperties_RimWarSettlement"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/FactionColonies.WorldSettlementDef[@Name="WorldSettlementDefBase"]/comps</xpath>
+      <value>
+        <li Class="RimWar.Planet.WorldObjectCompProperties_RimWarSettlement" />
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

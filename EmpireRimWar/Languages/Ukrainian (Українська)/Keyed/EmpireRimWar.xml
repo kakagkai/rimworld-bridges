@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ERW_DisableScripted>На поселення й форпости нападають лише загони Rim War</ERW_DisableScripted>
+  <ERW_DisableScriptedTip>Вимикає рейди Empire за таймером і напади з подій More Events. Щоб почався напад, ворожий загін має дійти до цілі на карті світу.</ERW_DisableScriptedTip>
+  <ERW_AttackOutposts>Загони Rim War нападають на форпости</ERW_AttackOutposts>
+  <ERW_AttackOutpostsTip>Частина загонів, які відправляє Rim War, іде на один із ваших форпостів. Загальна кількість загонів не змінюється.</ERW_AttackOutpostsTip>
+  <ERW_OutpostChance>Шанс, що загін обере форпост у межах досяжності: {0}</ERW_OutpostChance>
+  <ERW_OutpostRange>Найдальший форпост, який може обрати загін (клітинок): {0}</ERW_OutpostRange>
+  <ERW_OutpostsNeedMod>Для нападів на форпости потрібен Empire Refactored: Outposts &amp; Settlements.</ERW_OutpostsNeedMod>
+</LanguageData>

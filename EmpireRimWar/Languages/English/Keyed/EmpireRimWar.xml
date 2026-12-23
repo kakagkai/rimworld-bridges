@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ERW_DisableScripted>Only Rim War units may attack Empire settlements and outposts</ERW_DisableScripted>
+  <ERW_DisableScriptedTip>Turns off Empire's raid timer and the attacks launched by More Events. An attack then needs a hostile unit that reaches its target on the world map.</ERW_DisableScriptedTip>
+  <ERW_AttackOutposts>Rim War warbands attack outposts</ERW_AttackOutposts>
+  <ERW_AttackOutpostsTip>Some of the warbands Rim War sends out head for one of your outposts. The number of warbands does not change.</ERW_AttackOutpostsTip>
+  <ERW_OutpostChance>Chance that a warband picks an outpost in range: {0}</ERW_OutpostChance>
+  <ERW_OutpostRange>Farthest outpost a warband may pick: {0} tiles</ERW_OutpostRange>
+  <ERW_OutpostsNeedMod>Attacks on outposts need Empire Refactored: Outposts &amp; Settlements.</ERW_OutpostsNeedMod>
+</LanguageData>
