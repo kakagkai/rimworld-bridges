@@ -1,0 +1,95 @@
+commit a4b24f29998421c62ba15d2dffd292a09426c0ac on empire-taop-0.2
+Empire.dll 2296832 bytes
+RimWar.dll 297984 bytes
+Outposts.dll 98816 bytes
+EmpireVOE.dll 172544 bytes
+  Determining projects to restore...
+  Restored /home/runner/work/rimworld-bridges/rimworld-bridges/EmpireRimWar/Source/Core/EmpireRimWarBridge.csproj (in 618 ms).
+  Restored /home/runner/work/rimworld-bridges/rimworld-bridges/EmpireRimWar/Source/Outposts/EmpireRimWarBridge.Outposts.csproj (in 618 ms).
+  EmpireRimWarBridge -> /home/runner/work/rimworld-bridges/rimworld-bridges/EmpireRimWar/1.7/Assemblies/EmpireRimWarBridge.dll
+  EmpireRimWarBridge.Outposts -> /home/runner/work/rimworld-bridges/rimworld-bridges/EmpireRimWar/Outposts/Assemblies/EmpireRimWarBridge.Outposts.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.66
+  System.Runtime 10.0.0.0
+  RimWar 0.9.9.6
+  0Harmony 3.0.0.0
+  Assembly-CSharp 1.7.9846.31964
+  System.Collections 10.0.0.0
+  Empire 0.0.0.0
+  UnityStubs 1.0.0.0
+  System.Linq 10.0.0.0
+EmpireRimWar/1.7/Assemblies/EmpireRimWarBridge.dll: relaxed ['RimWar']
+  System.Runtime 10.0.0.0
+  Assembly-CSharp 1.7.9846.31964
+  RimWar 0.9.9.6
+  0Harmony 3.0.0.0
+  Outposts 3.0.0.0
+  Empire 0.0.0.0
+  System.Collections 10.0.0.0
+  EmpireRimWarBridge 2.0.0.0
+  System.Linq 10.0.0.0
+EmpireRimWar/Outposts/Assemblies/EmpireRimWarBridge.Outposts.dll: relaxed ['RimWar', 'Outposts']
+Empire_RimWar_Bridge/1.7/Assemblies/EmpireRimWarBridge.dll
+Empire_RimWar_Bridge/1.7/Patches/RimWarSettlementComp.xml
+Empire_RimWar_Bridge/About/About.xml
+Empire_RimWar_Bridge/About/Preview.png
+Empire_RimWar_Bridge/Languages/English/Keyed/EmpireRimWar.xml
+Empire_RimWar_Bridge/Languages/Ukrainian (Українська)/Keyed/EmpireRimWar.xml
+Empire_RimWar_Bridge/LoadFolders.xml
+Empire_RimWar_Bridge/Outposts/Assemblies/EmpireRimWarBridge.Outposts.dll
+Empire_RimWar_Bridge/Source/Core/BridgeInit.cs
+Empire_RimWar_Bridge/Source/Core/BridgeMod.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/Patch_ConvertSettlement.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/Patch_EmpireColonyCheck.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/Patch_ForceVassalBehavior.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/Patch_GetGizmos.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/Patch_IsValidSettlement.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/Patch_ResolveWarObjectAttack.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/Patch_RimWarPoints.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRW/RWStrengthSettlementModifier.cs
+Empire_RimWar_Bridge/Source/Core/EmpireRimWarBridge.csproj
+Empire_RimWar_Bridge/Source/Core/NoScriptedRaids.cs
+Empire_RimWar_Bridge/Source/Directory.Build.props
+Empire_RimWar_Bridge/Source/Outposts/EmpireRimWarBridge.Outposts.csproj
+Empire_RimWar_Bridge/Source/Outposts/OutpostAttacks.cs
+Empire_RimWar_Bridge/LICENSE
+  Determining projects to restore...
+  Restored /home/runner/work/rimworld-bridges/rimworld-bridges/EmpireTaop/Stubs/TheseAreOurPeople.csproj (in 41 ms).
+  Restored /home/runner/work/rimworld-bridges/rimworld-bridges/EmpireTaop/Source/EmpireTaopBridge.csproj (in 41 ms).
+  TheseAreOurPeople -> /home/runner/work/rimworld-bridges/rimworld-bridges/deps/stubs/TheseAreOurPeople.dll
+  EmpireTaopBridge -> /home/runner/work/rimworld-bridges/rimworld-bridges/EmpireTaop/1.7/Assemblies/EmpireTaopBridge.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.53
+  System.Runtime 10.0.0.0
+  Assembly-CSharp 1.7.9846.31964
+  0Harmony 3.0.0.0
+  UnityStubs 1.0.0.0
+  Empire 0.0.0.0
+  Outposts 3.0.0.0
+  TheseAreOurPeople 0.0.0.0
+  System.Collections 10.0.0.0
+  System.Linq 10.0.0.0
+  EmpireVOE 0.0.0.0
+  System.Reflection.Primitives 10.0.0.0
+EmpireTaop/1.7/Assemblies/EmpireTaopBridge.dll: relaxed ['Outposts', 'TheseAreOurPeople', 'EmpireVOE']
+Empire_TAOP_Bridge/1.7/Assemblies/EmpireTaopBridge.dll
+Empire_TAOP_Bridge/About/About.xml
+Empire_TAOP_Bridge/About/Preview.png
+Empire_TAOP_Bridge/Languages/English/Keyed/EmpireTaop.xml
+Empire_TAOP_Bridge/Languages/Ukrainian (Українська)/Keyed/EmpireTaop.xml
+Empire_TAOP_Bridge/LoadFolders.xml
+Empire_TAOP_Bridge/Source/BridgeInit.cs
+Empire_TAOP_Bridge/Source/BridgeMod.cs
+Empire_TAOP_Bridge/Source/ColumnPatches.cs
+Empire_TAOP_Bridge/Source/EmpireColumns.cs
+Empire_TAOP_Bridge/Source/EmpireTaopBridge.csproj
+Empire_TAOP_Bridge/Source/PlayerOutpostsOnly.cs
+Empire_TAOP_Bridge/LICENSE
