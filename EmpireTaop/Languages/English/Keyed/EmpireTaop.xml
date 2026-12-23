@@ -6,5 +6,5 @@
   <ETP_ShowColumnsTip>Otherwise you see a column only when These Are Our People would show it to you, for example thanks to a listening post.</ETP_ShowColumnsTip>
   <ETP_EmpireAttacksOff>Empire's own setting "Disable Hostile Military Actions" is on, so nobody will attack your settlements. Turn it off if you want columns to come.</ETP_EmpireAttacksOff>
   <ETP_SiegeLabel>Siege: {0}</ETP_SiegeLabel>
-  <ETP_SiegeText>{0} has set up a siege camp outside {1}, one of your settlements.\n\nAttack: in about {2} days\n\nSend a caravan to break the siege, or get the defence ready. The fewer enemies are left in the camp, the weaker the attack.</ETP_SiegeText>
+  <ETP_SiegeText>{0} has set up a siege camp outside {1}, one of your settlements.\n\nAttack: in about {2} days\n\nSend a caravan to break the siege, or get the defence ready. The siege will wait while a caravan is on its way.</ETP_SiegeText>
 </LanguageData>

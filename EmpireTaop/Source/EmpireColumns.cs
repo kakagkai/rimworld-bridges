@@ -66,6 +66,8 @@ public class WorldComponent_EmpireColumns(World world) : WorldComponent(world)
 
     public bool IsOurs(int bandId) => columns.Any(c => c.siege is null && c.bandId == bandId);
 
+    public bool IsOurs(BandSiege siege) => columns.Any(c => c.siege == siege);
+
     public BandSiege SiegeAt(PlanetTile tile, Faction attacker) =>
         columns.Select(c => c.siege).FirstOrDefault(s => s is { Destroyed: false } && s.besieging == tile && s.Faction == attacker);
 

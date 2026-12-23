@@ -39,6 +39,7 @@ namespace TheseAreOurPeople
     public abstract class WarCamp : WorldObject
     {
         public int strength;
+        public void Withdraw() { }
     }
 
     public class BandSiege : WarCamp

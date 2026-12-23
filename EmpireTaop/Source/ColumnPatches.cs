@@ -64,12 +64,37 @@ public static class Patch_SiegeOfSettlementEnds
     private static bool Prefix(BandSiege __instance, Settlement target)
     {
         if (target is not WorldSettlementFC settlement || WorldComponent_EmpireColumns.Current is not { } columns) return true;
-        // Another battle is still being fought there. The camp waits, and TAOP asks again.
-        if (settlement.MilitaryComp?.isUnderAttack == true) return false;
+        // The camp waits while another battle is being fought there or a caravan is on its way to break the siege,
+        // and TAOP asks again.
+        if (settlement.MilitaryComp?.isUnderAttack == true || CaravanComing(__instance.Tile)) return false;
         if (!columns.StartBattle(__instance, settlement)) return true;
         __instance.Destroy();
         return false;
     }
+
+    private static bool CaravanComing(PlanetTile camp) => Find.WorldObjects.Caravans
+        .Any(c => c.IsPlayerControlled && c.pather is { Moving: true } && c.pather.Destination == camp);
+}
+
+/// <summary>
+/// TAOP keeps at most four sieges in the world and sends the least newsworthy ones home. Those that carry an Empire
+/// attack stay.
+/// </summary>
+[HarmonyPatch(typeof(Bands), "TrimSieges")]
+public static class Patch_TrimSieges
+{
+    internal static bool Trimming { get; private set; }
+
+    private static void Prefix() => Trimming = true;
+
+    private static void Finalizer() => Trimming = false;
+}
+
+[HarmonyPatch(typeof(WarCamp), nameof(WarCamp.Withdraw))]
+public static class Patch_KeepEmpireSieges
+{
+    private static bool Prefix(WarCamp __instance) => !Patch_TrimSieges.Trimming
+        || __instance is not BandSiege siege || WorldComponent_EmpireColumns.Current?.IsOurs(siege) != true;
 }
 
 /// <summary>
