@@ -1,4 +1,5 @@
 // Copyright (C) 2026 kakagkai. GPL-3.0, see LICENSE.
+using System.Collections;
 using System.Reflection;
 using System.Reflection.Emit;
 using EmpireVOE;
@@ -12,7 +13,7 @@ public static class PlayerOutposts
     public static bool Owns(WorldObject worldObject) => worldObject.Faction == Faction.OfPlayer;
 
     /// <summary>Stands in for Enumerable.OfType&lt;Outpost&gt;() in the methods patched below.</summary>
-    public static IEnumerable<Outpost> Of(IEnumerable<WorldObject> worldObjects) =>
+    public static IEnumerable<Outpost> Of(IEnumerable worldObjects) =>
         worldObjects.OfType<Outpost>().Where(Owns);
 }
 
