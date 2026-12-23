@@ -8,25 +8,18 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Поєднує Empire Refactored і Rim War (Continued).
+  <description>Connects Empire Refactored with Rim War (Continued): Rim War units can march on your Empire settlements. Early version.
 
-• Rim War бачить поселення Empire, і ворожі загони можуть на них іти.
-• Коли загін доходить до поселення чи форпосту, починається бій за правилами Empire.
-• Рейди Empire за таймером і напади з подій More Events вимкнено. Це можна змінити в налаштуваннях.
-• Загони можуть нападати на форпости Vanilla Outposts Expanded. Для цього потрібен Empire Refactored: Outposts &amp; Settlements.
+• Rim War sees Empire settlements as targets.
+• A hostile unit that reaches a settlement or an outpost starts a battle under Empire's rules.
+• Empire's raid timer and the attacks from More Events are off. You can turn them back on in the settings.
+• Warbands also attack Vanilla Outposts Expanded outposts. Chance and range are in the settings. Needs Empire Refactored: Outposts &amp; Settlements.
 
----
+Load order: after Empire, its add-ons and Rim War.
+Incompatible: These Are Our People.
 
-Connects Empire Refactored with Rim War (Continued).
-
-• Rim War sees Empire settlements, and hostile units can march on them.
-• A unit that reaches a settlement or an outpost starts a battle under Empire's rules.
-• Empire's raid timer and the attacks from More Events are off by default (mod settings).
-• Warbands can attack Vanilla Outposts Expanded outposts. Needs Empire Refactored: Outposts &amp; Settlements.
-
-Not compatible with These Are Our People: its author marks Rim War as incompatible.
-
-Settlement patches by Matathias (Empire Refactored), GPL-3.0: https://github.com/matathias/Empire-1_6-Continued
+Empire Refactored and the settlement patches are by Matathias (GPL-3.0): https://github.com/matathias/Empire-1_6-Continued
+Rim War is by Torann, continued by Mysz Soda: https://steamcommunity.com/sharedfiles/filedetails/?id=3652981330
 Source code, GPL-3.0: https://github.com/kakagkai/rimworld-bridges</description>
   <modDependencies>
     <li>

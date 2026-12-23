@@ -8,24 +8,20 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Поєднує Empire Refactored і These Are Our People. Рання версія.
+  <description>Connects Empire Refactored with These Are Our People: enemies march on your settlements as columns on the world map instead of appearing out of nowhere. Early version.
 
-• У вікні Empire і в меню поселень видно лише ваші форпости, без форпостів інших фракцій.
-• Напади Empire на ваші поселення й форпости приходять справжніми колонами: ворог іде картою світу, кілька днів тримає облогу, і лише потім починається бій.
-• Колону або її табір можна розбити караваном, і тоді нападу не буде.
-• Рейди Empire більше не вибирають чужі форпости.
-
----
-
-Connects Empire Refactored with These Are Our People. Early version.
-
-• The Empire window and the settlement menus list only your outposts, not those of other factions.
-• Empire attacks on your settlements and outposts arrive as real columns: the enemy crosses the world map, lays siege for several days, and only then does the battle begin.
+• An attack on a settlement or an outpost starts with a column from the enemy's nearest settlement.
+• The column sets up camp and lays siege for 3-7 days. You get a letter about it.
 • Beat the column or its camp with a caravan and there is no attack.
-• Empire raids no longer pick outposts of other factions.
+• If the siege holds, Empire gives a 24-hour warning and starts the battle.
+• The Empire window lists only your outposts, not those of other factions.
+
+Important: turn off "Disable Hostile Military Actions" in Empire's settings, or no columns will come.
+Load order: after Empire, its add-ons and These Are Our People.
+Incompatible: Rim War.
 
 These Are Our People is by Asunib and is required: https://steamcommunity.com/sharedfiles/filedetails/?id=3840043127
-Empire Refactored is by Matathias: https://github.com/matathias/Empire-1_6-Continued
+Empire Refactored is by Matathias: https://steamcommunity.com/sharedfiles/filedetails/?id=3701480464
 Source code, GPL-3.0: https://github.com/kakagkai/rimworld-bridges</description>
   <modDependencies>
     <li>
