@@ -3,7 +3,7 @@
   <name>Empire Refactored + These Are Our People</name>
   <author>kakagkai</author>
   <packageId>kakagkai.empire.taop</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <url>https://github.com/kakagkai/rimworld-bridges</url>
   <supportedVersions>
     <li>1.7</li>
@@ -11,16 +11,18 @@
   <description>Поєднує Empire Refactored і These Are Our People. Рання версія.
 
 • У вікні Empire і в меню поселень видно лише ваші форпости, без форпостів інших фракцій.
+• Напади Empire на ваші поселення й форпости приходять справжніми колонами: ворог іде картою світу, кілька днів тримає облогу, і лише потім починається бій.
+• Колону або її табір можна розбити караваном, і тоді нападу не буде.
 • Рейди Empire більше не вибирають чужі форпости.
-• У налаштуваннях можна вимкнути заскриптовані рейди Empire.
 
 ---
 
 Connects Empire Refactored with These Are Our People. Early version.
 
 • The Empire window and the settlement menus list only your outposts, not those of other factions.
+• Empire attacks on your settlements and outposts arrive as real columns: the enemy crosses the world map, lays siege for several days, and only then does the battle begin.
+• Beat the column or its camp with a caravan and there is no attack.
 • Empire raids no longer pick outposts of other factions.
-• Empire's scripted raids can be turned off in the mod settings.
 
 These Are Our People is by Asunib and is required: https://steamcommunity.com/sharedfiles/filedetails/?id=3840043127
 Empire Refactored is by Matathias: https://github.com/matathias/Empire-1_6-Continued

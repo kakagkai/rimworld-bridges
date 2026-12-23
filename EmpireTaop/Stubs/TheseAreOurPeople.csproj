@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Lets the bridge compile without the real TheseAreOurPeople.dll, which its licence does not allow us to share.
+       Never packaged: in the game the bridge binds to the real mod. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>none</DebugType>
+    <AssemblyName>TheseAreOurPeople</AssemblyName>
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <OutputPath>../../deps/stubs/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" />
+    <Reference Include="Outposts"><HintPath>../../deps/Outposts.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+</Project>

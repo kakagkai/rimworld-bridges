@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <ETP_DisableScripted>Вимкнути заскриптовані рейди Empire</ETP_DisableScripted>
-  <ETP_DisableScriptedTip>Вимикає рейди Empire за таймером і напади з подій More Events. Поки що краще не вмикати: колони з These Are Our People ще не можуть починати бої Empire, тож на ваші поселення могли б узагалі не нападати.</ETP_DisableScriptedTip>
+  <ETP_AttacksNeedColumns>Напади Empire приходять колонами на карті світу</ETP_AttacksNeedColumns>
+  <ETP_AttacksNeedColumnsTip>Коли Empire вирішує напасти на ваше поселення чи форпост, ворог відправляє колону зі свого найближчого поселення. Колона кілька днів тримає облогу, і лише потім починається бій. Якщо розбити колону або її табір, нападу не буде. Ворог, який не може дійти до вас суходолом, не нападає.</ETP_AttacksNeedColumnsTip>
+  <ETP_ShowColumns>Завжди показувати ці колони</ETP_ShowColumns>
+  <ETP_ShowColumnsTip>Інакше колону видно лише тоді, коли її показав би These Are Our People, наприклад завдяки посту прослуховування.</ETP_ShowColumnsTip>
+  <ETP_EmpireAttacksOff>В Empire увімкнено «Disable Hostile Military Actions», тому на ваші поселення ніхто не нападатиме. Вимкніть це налаштування, щоб колони приходили.</ETP_EmpireAttacksOff>
+  <ETP_SiegeLabel>Облога: {0}</ETP_SiegeLabel>
+  <ETP_SiegeText>{0} розбиває табір облоги біля вашого поселення {1}.\n\nНапад: приблизно через {2} дн.\n\nНадішліть караван, щоб зняти облогу, або підготуйте оборону. Що менше ворогів лишиться в таборі, то слабшим буде напад.</ETP_SiegeText>
 </LanguageData>

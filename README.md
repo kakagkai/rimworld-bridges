@@ -5,7 +5,7 @@ Compatibility mods for RimWorld 1.7.
 | Mod | Folder | Status |
 |---|---|---|
 | Empire Refactored + Rim War (Continued) | `EmpireRimWar` | 2.0, being tested |
-| Empire Refactored + These Are Our People | `EmpireTaop` | 0.1, early version |
+| Empire Refactored + These Are Our People | `EmpireTaop` | 0.2, being tested |
 
 ## Empire Refactored + Rim War (Continued)
 
@@ -22,7 +22,7 @@ Requires [These Are Our People](https://steamcommunity.com/sharedfiles/filedetai
 
 - The Empire window and the settlement menus list only your outposts, not those of other factions.
 - Empire raids no longer pick outposts of other factions.
-- Empire's scripted raids can be turned off in the mod settings. This is off for now, because columns cannot start Empire battles yet.
+- Empire attacks on your settlements and outposts arrive as columns. The enemy crosses the world map and lays siege for several days, and only then does the battle begin. Beat the column or its camp and there is no attack.
 
 ## Building
 
@@ -32,7 +32,7 @@ dotnet build EmpireRimWar/Source/Outposts/EmpireRimWarBridge.Outposts.csproj -c 
 dotnet build EmpireTaop/Source/EmpireTaopBridge.csproj -c Release
 ```
 
-`fetch_deps.sh` downloads the DLLs of the other mods from their own repositories. They are not stored or packaged here.
+`fetch_deps.sh` downloads the DLLs of the other mods from their own repositories. They are not stored or packaged here. `EmpireTaop/Stubs` holds only the names and signatures the bridge needs from These Are Our People, whose DLL may not be shared.
 
 ## Authors and licence
 

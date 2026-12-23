@@ -28,7 +28,7 @@ jobs:
             python3 tools/relax_refs.py EmpireRimWar/Outposts/Assemblies/EmpireRimWarBridge.Outposts.dll RimWar Outposts &&
             python3 tools/package.py EmpireRimWar Empire_RimWar_Bridge &&
             dotnet build EmpireTaop/Source/EmpireTaopBridge.csproj -c Release --nologo &&
-            python3 tools/relax_refs.py EmpireTaop/1.7/Assemblies/EmpireTaopBridge.dll Outposts EmpireVOE &&
+            python3 tools/relax_refs.py EmpireTaop/1.7/Assemblies/EmpireTaopBridge.dll Outposts EmpireVOE TheseAreOurPeople &&
             python3 tools/package.py EmpireTaop Empire_TAOP_Bridge
           } 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
