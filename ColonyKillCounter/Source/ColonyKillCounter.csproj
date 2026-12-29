@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ColonyKillCounter</AssemblyName>
+    <RootNamespace>ColonyKillCounter</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <DebugType>none</DebugType>
+    <OutputPath>../1.7/Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" />
+    <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.3" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+name: Kill counter
+on:
+  push:
+    branches: [kill-counter]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: |
+          set -o pipefail
+          dotnet build ColonyKillCounter/Source/ColonyKillCounter.csproj -c Release --nologo 2>&1 | tee build.log
+      - if: always()
+        run: |
+          mkdir out && cp build.log out/ && { cp ColonyKillCounter/1.7/Assemblies/ColonyKillCounter.dll out/ || true; }
+          cd out && git init -q -b b && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "$GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" b:kill-counter-build

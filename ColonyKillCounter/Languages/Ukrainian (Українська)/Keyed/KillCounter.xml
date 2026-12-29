@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <CKC_Total>Убито поселенням</CKC_Total>
+  <CKC_Smart>Люди й раси</CKC_Smart>
+  <CKC_Mechs>Механоїди</CKC_Mechs>
+  <CKC_Animals>Тварини</CKC_Animals>
+  <CKC_Other>Інше</CKC_Other>
+  <CKC_Sum>Разом</CKC_Sum>
+  <CKC_ViewKillers>Бійці</CKC_ViewKillers>
+  <CKC_ViewFactions>Фракції</CKC_ViewFactions>
+  <CKC_ViewRaces>Раси</CKC_ViewRaces>
+  <CKC_Name>Ім'я</CKC_Name>
+  <CKC_Kind>Хто</CKC_Kind>
+  <CKC_Status>Стан</CKC_Status>
+  <CKC_Faction>Фракція</CKC_Faction>
+  <CKC_Race>Раса</CKC_Race>
+  <CKC_Killed>Убито</CKC_Killed>
+  <CKC_Bases>Баз лишилося</CKC_Bases>
+  <CKC_Alive>живий</CKC_Alive>
+  <CKC_Dead>загинув</CKC_Dead>
+  <CKC_Left>пішов</CKC_Left>
+  <CKC_Sold>продано</CKC_Sold>
+  <CKC_Defences>Турелі й пастки</CKC_Defences>
+  <CKC_NoFaction>Дикі й нічийні</CKC_NoFaction>
+  <CKC_BeforeMod>До встановлення мода</CKC_BeforeMod>
+  <CKC_Kind_Colonist>колоніст</CKC_Kind_Colonist>
+  <CKC_Kind_Mech>робот</CKC_Kind_Mech>
+  <CKC_Kind_Animal>тварина</CKC_Kind_Animal>
+  <CKC_Kind_Vehicle>техніка</CKC_Kind_Vehicle>
+  <CKC_Kind_Defences>оборона</CKC_Kind_Defences>
+</LanguageData>

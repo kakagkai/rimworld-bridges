@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <CKC_Total>Killed by the colony</CKC_Total>
+  <CKC_Smart>People and races</CKC_Smart>
+  <CKC_Mechs>Mechanoids</CKC_Mechs>
+  <CKC_Animals>Animals</CKC_Animals>
+  <CKC_Other>Other</CKC_Other>
+  <CKC_Sum>Total</CKC_Sum>
+  <CKC_ViewKillers>Fighters</CKC_ViewKillers>
+  <CKC_ViewFactions>Factions</CKC_ViewFactions>
+  <CKC_ViewRaces>Races</CKC_ViewRaces>
+  <CKC_Name>Name</CKC_Name>
+  <CKC_Kind>Type</CKC_Kind>
+  <CKC_Status>Status</CKC_Status>
+  <CKC_Faction>Faction</CKC_Faction>
+  <CKC_Race>Race</CKC_Race>
+  <CKC_Killed>Killed</CKC_Killed>
+  <CKC_Bases>Bases left</CKC_Bases>
+  <CKC_Alive>alive</CKC_Alive>
+  <CKC_Dead>dead</CKC_Dead>
+  <CKC_Left>left</CKC_Left>
+  <CKC_Sold>sold</CKC_Sold>
+  <CKC_Defences>Turrets and traps</CKC_Defences>
+  <CKC_NoFaction>Wild and without faction</CKC_NoFaction>
+  <CKC_BeforeMod>Before the mod was added</CKC_BeforeMod>
+  <CKC_Kind_Colonist>colonist</CKC_Kind_Colonist>
+  <CKC_Kind_Mech>robot</CKC_Kind_Mech>
+  <CKC_Kind_Animal>animal</CKC_Kind_Animal>
+  <CKC_Kind_Vehicle>vehicle</CKC_Kind_Vehicle>
+  <CKC_Kind_Defences>defences</CKC_Kind_Defences>
+</LanguageData>
