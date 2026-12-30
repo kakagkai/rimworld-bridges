@@ -512,6 +512,7 @@ namespace ColonyKillCounter
             if (Widgets.ButtonText(rect, T(key)))
             {
                 view = index;
+                rows = new List<Row>(); // the old rows belong to the other view
                 scroll = Vector2.zero;
                 nextRefresh = 0f;
             }
