@@ -20,6 +20,9 @@
   <CKC_Dead>загинув</CKC_Dead>
   <CKC_Left>пішов</CKC_Left>
   <CKC_Sold>продано</CKC_Sold>
+  <CKC_GoneLast>Загиблі й продані в кінці</CKC_GoneLast>
+  <CKC_GoneLastTip>Спочатку ті, хто зараз із поселенням, потім загиблі, а після них продані й ті, хто пішов.</CKC_GoneLastTip>
+  <CKC_SortTip>Натисніть, щоб відсортувати. Ще раз, щоб змінити напрямок.</CKC_SortTip>
   <CKC_Defences>Турелі й пастки</CKC_Defences>
   <CKC_NoFaction>Дикі й нічийні</CKC_NoFaction>
   <CKC_BeforeMod>До встановлення мода</CKC_BeforeMod>

@@ -98,6 +98,8 @@ namespace ColonyKillCounter
         public List<KillerRecord> killers = new List<KillerRecord>();
         public List<GroupCount> factions = new List<GroupCount>();
         public List<GroupCount> races = new List<GroupCount>();
+        // Fighters list: living first, then the dead, then the sold and those who left.
+        public bool goneLast = true;
         private bool initialized;
         private readonly Dictionary<int, LastHit> lastHits = new Dictionary<int, LastHit>();
 
@@ -115,6 +117,7 @@ namespace ColonyKillCounter
             lock (sync)
             {
                 Scribe_Values.Look(ref initialized, "initialized", false, false);
+                Scribe_Values.Look(ref goneLast, "goneLast", true, false);
                 Scribe_Deep.Look(ref total, "total", new object[0]);
                 Scribe_Collections.Look(ref killers, "killers", LookMode.Deep, new object[0]);
                 Scribe_Collections.Look(ref factions, "factions", LookMode.Deep, new object[0]);
@@ -440,6 +443,13 @@ namespace ColonyKillCounter
         }
     }
 
+    [StaticConstructorOnStartup]
+    public static class SortIcons
+    {
+        public static readonly Texture2D Ascending = ContentFinder<Texture2D>.Get("UI/Icons/Sorting", true);
+        public static readonly Texture2D Descending = ContentFinder<Texture2D>.Get("UI/Icons/SortingDescending", true);
+    }
+
     public class MainTabWindow_Kills : MainTabWindow
     {
         private class Row
@@ -454,10 +464,14 @@ namespace ColonyKillCounter
             public Color iconColor = Color.white;
             public int count;
             public int bases = -1;
+            public int group; // 0: with the colony, 1: dead, 2: sold or left
         }
 
         private const float RowHeight = 30f;
         private int view;
+        // Sorted column and direction of each view: total kills, then number killed.
+        private readonly int[] sortColumn = new int[] { 7, 1, 1 };
+        private readonly bool[] sortDescending = new bool[] { true, true, true };
         private Vector2 scroll;
         private float nextRefresh;
         private List<Row> rows = new List<Row>();
@@ -496,6 +510,14 @@ namespace ColonyKillCounter
             ViewButton(new Rect(inRect.x, y, 160f, 32f), 0, "CKC_ViewKillers");
             ViewButton(new Rect(inRect.x + 168f, y, 160f, 32f), 1, "CKC_ViewFactions");
             ViewButton(new Rect(inRect.x + 336f, y, 160f, 32f), 2, "CKC_ViewRaces");
+            if (view == 0)
+            {
+                Rect box = new Rect(inRect.x + 520f, y + 3f, inRect.width - 520f, 26f);
+                bool before = comp.goneLast;
+                Widgets.CheckboxLabeled(box, T("CKC_GoneLast"), ref comp.goneLast);
+                TooltipHandler.TipRegion(box, T("CKC_GoneLastTip"));
+                if (before != comp.goneLast) nextRefresh = 0f;
+            }
 
             Rect table = new Rect(inRect.x, y + 42f, inRect.width, inRect.yMax - y - 42f);
             if (view == 0) DrawKillers(table);
@@ -582,13 +604,38 @@ namespace ColonyKillCounter
             Widgets.EndScrollView();
         }
 
-        private static void Header(Rect rect, float[] x, string[] keys)
+        private void Header(Rect rect, float[] x, string[] keys)
         {
             Rect line = new Rect(rect.x, rect.y, rect.width - 18f, RowHeight);
             Text.Anchor = TextAnchor.MiddleLeft;
-            for (int i = 0; i < keys.Length; i++) Cell(line, x, i, T(keys[i]), Color.gray);
+            for (int i = 0; i < keys.Length; i++)
+            {
+                float right = i + 1 < x.Length ? x[i + 1] : line.width;
+                Rect cell = new Rect(line.x + x[i], line.y, right - x[i] - 6f, line.height - 3f);
+                bool sorted = sortColumn[view] == i;
+                string label = T(keys[i]);
+                Cell(line, x, i, label, sorted ? Color.white : Color.gray);
+                if (sorted)
+                {
+                    Texture2D icon = sortDescending[view] ? SortIcons.Descending : SortIcons.Ascending;
+                    float iconX = Math.Min(cell.x + Text.CalcSize(label).x + 2f, cell.xMax - icon.width + 4f);
+                    GUI.DrawTexture(new Rect(iconX, cell.yMax - icon.height - 1f, icon.width, icon.height), icon);
+                }
+                Widgets.DrawHighlightIfMouseover(cell);
+                TooltipHandler.TipRegion(cell, T("CKC_SortTip"));
+                if (Widgets.ButtonInvisible(cell, true)) SortBy(i);
+            }
             GUI.color = Color.white;
             Widgets.DrawLineHorizontal(rect.x, rect.y + RowHeight - 2f, rect.width);
+        }
+
+        private void SortBy(int column)
+        {
+            // Names, types and statuses start from A, numbers from the largest.
+            if (sortColumn[view] == column) sortDescending[view] = !sortDescending[view];
+            else sortDescending[view] = view == 0 ? column > 2 : column > 0;
+            sortColumn[view] = column;
+            nextRefresh = 0f;
         }
 
         private static void Cell(Rect line, float[] x, int i, string text, Color color)
@@ -613,7 +660,42 @@ namespace ColonyKillCounter
                 else if (view == 1) FillFactions(comp, fresh);
                 else FillRaces(comp, fresh);
             }
+            bool goneLast = view == 0 && comp.goneLast;
+            fresh.Sort(delegate(Row a, Row b)
+            {
+                if (goneLast && a.group != b.group) return a.group.CompareTo(b.group);
+                int c = view == 0 ? CompareKillers(a, b, sortColumn[0]) : CompareGroups(a, b, sortColumn[view]);
+                if (sortDescending[view]) c = -c;
+                if (c == 0) c = view == 0 ? b.tally.Total.CompareTo(a.tally.Total) : b.count.CompareTo(a.count);
+                return c != 0 ? c : CompareText(a.name, b.name);
+            });
             rows = fresh;
+        }
+
+        private static int CompareText(string a, string b)
+        {
+            return string.Compare(a, b, StringComparison.CurrentCultureIgnoreCase);
+        }
+
+        private static int CompareKillers(Row a, Row b, int column)
+        {
+            switch (column)
+            {
+                case 0: return CompareText(a.name, b.name);
+                case 1: return CompareText(a.kind, b.kind);
+                case 2: return CompareText(a.status, b.status);
+                case 3: return a.tally.smart.CompareTo(b.tally.smart);
+                case 4: return a.tally.mechs.CompareTo(b.tally.mechs);
+                case 5: return a.tally.animals.CompareTo(b.tally.animals);
+                case 6: return a.tally.other.CompareTo(b.tally.other);
+                default: return a.tally.Total.CompareTo(b.tally.Total);
+            }
+        }
+
+        private static int CompareGroups(Row a, Row b, int column)
+        {
+            if (column == 0) return CompareText(a.name, b.name);
+            return column == 1 ? a.count.CompareTo(b.count) : a.bases.CompareTo(b.bases);
         }
 
         private static void FillKillers(KillCounterComponent comp, List<Row> fresh)
@@ -647,17 +729,20 @@ namespace ColonyKillCounter
                     }
                     else if (rec.sold)
                     {
+                        row.group = 2;
                         row.status = T("CKC_Sold");
                         row.statusColor = Color.gray;
                     }
                     // A pawn that is merely gone from the world has not died: every death sets the flag.
                     else if (rec.dead)
                     {
+                        row.group = 1;
                         row.status = T("CKC_Dead");
                         row.statusColor = Color.red;
                     }
                     else
                     {
+                        row.group = 2;
                         row.status = T("CKC_Left");
                         row.statusColor = Color.gray;
                     }
@@ -676,11 +761,6 @@ namespace ColonyKillCounter
                 row.tally = new Tally();
                 fresh.Add(row);
             }
-            fresh.Sort(delegate(Row a, Row b)
-            {
-                int c = b.tally.Total.CompareTo(a.tally.Total);
-                return c != 0 ? c : string.Compare(a.name, b.name, StringComparison.CurrentCulture);
-            });
         }
 
         private static void FillFactions(KillCounterComponent comp, List<Row> fresh)
@@ -727,7 +807,6 @@ namespace ColonyKillCounter
                 row.count = g.count;
                 fresh.Add(row);
             }
-            fresh.Sort(ByCount);
         }
 
         private static void FillRaces(KillCounterComponent comp, List<Row> fresh)
@@ -741,13 +820,6 @@ namespace ColonyKillCounter
                 row.count = g.count;
                 fresh.Add(row);
             }
-            fresh.Sort(ByCount);
-        }
-
-        private static int ByCount(Row a, Row b)
-        {
-            int c = b.count.CompareTo(a.count);
-            return c != 0 ? c : string.Compare(a.name, b.name, StringComparison.CurrentCulture);
         }
     }
 }

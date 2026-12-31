@@ -20,6 +20,9 @@
   <CKC_Dead>dead</CKC_Dead>
   <CKC_Left>left</CKC_Left>
   <CKC_Sold>sold</CKC_Sold>
+  <CKC_GoneLast>Dead and sold last</CKC_GoneLast>
+  <CKC_GoneLastTip>First those who are with the colony, then the dead, then the sold and those who left.</CKC_GoneLastTip>
+  <CKC_SortTip>Click to sort. Click again to reverse.</CKC_SortTip>
   <CKC_Defences>Turrets and traps</CKC_Defences>
   <CKC_NoFaction>Wild and without faction</CKC_NoFaction>
   <CKC_BeforeMod>Before the mod was added</CKC_BeforeMod>
